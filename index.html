@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aprendemos con el cine: El Libro de la Selva</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --jd: #0d2b1a;
+  --jm: #1a4a2e;
+  --jg: #2d7a4f;
+  --jl: #4caf6e;
+  --gold: #d4a017;
+  --goldl: #f0c040;
+  --brown: #8b5e3c;
+  --cream: #f5f0e8;
+  --warm: #fffdf7;
+  --txt: #1a1a1a;
+  --mid: #555;
+  --ok: #27ae60;
+  --err: #c0392b;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Nunito',sans-serif;background:var(--jd);min-height:100vh;color:var(--txt);overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:
+  radial-gradient(ellipse at 15% 60%,rgba(45,122,79,.25) 0%,transparent 55%),
+  radial-gradient(ellipse at 85% 20%,rgba(13,43,26,.6) 0%,transparent 45%),
+  radial-gradient(ellipse at 55% 85%,rgba(45,122,79,.18) 0%,transparent 50%);
+  pointer-events:none;z-index:0}
+
+/* SCREENS */
+.screen{display:none;min-height:100vh;position:relative;z-index:1;flex-direction:column}
+.screen.active{display:flex}
+
+/* HEADER HOME */
+.home-head{text-align:center;padding:32px 20px 16px;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,transparent 100%)}
+.home-title{font-family:'Baloo 2',cursive;font-size:2.8rem;font-weight:800;color:var(--gold);text-shadow:2px 4px 10px rgba(0,0,0,.6);line-height:1.1}
+.home-sub{font-family:'Baloo 2',cursive;font-size:1.3rem;color:var(--cream);margin-top:6px;opacity:.9}
+.badge{display:inline-block;background:var(--gold);color:var(--jd);font-family:'Baloo 2',cursive;font-weight:700;font-size:.82rem;padding:4px 14px;border-radius:20px;margin-top:8px;letter-spacing:1px}
+
+/* NAV GRID */
+.nav-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:16px 24px 24px;max-width:880px;margin:0 auto;width:100%;flex:1;align-content:center}
+.nc{background:linear-gradient(135deg,var(--jm) 0%,var(--jg) 100%);border:2px solid rgba(212,160,23,.35);border-radius:16px;padding:22px 14px;cursor:pointer;transition:all .22s;text-align:center;color:var(--cream);position:relative;overflow:hidden}
+.nc::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(212,160,23,.12) 0%,transparent 60%);opacity:0;transition:opacity .22s}
+.nc:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.nc:hover::after{opacity:1}
+.nc .ni{font-size:2.3rem;display:block;margin-bottom:8px}
+.nc .nn{font-family:'Baloo 2',cursive;font-size:.7rem;color:var(--gold);font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.nc .nt{font-family:'Baloo 2',cursive;font-size:.98rem;font-weight:700;margin-top:4px;line-height:1.2}
+.nc.test-nc{grid-column:1/-1;background:linear-gradient(135deg,var(--gold) 0%,#a07010 100%);color:var(--jd);border-color:var(--goldl)}
+.nc.test-nc .nn{color:var(--jm);opacity:.75}
+.nc.test-nc .nt{font-size:1.1rem}
+
+/* SECTION HEADER */
+.sec-head{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,transparent 100%);padding:18px 20px 10px;display:flex;align-items:center;gap:14px}
+.back-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:var(--cream);padding:8px 16px;border-radius:8px;cursor:pointer;font-family:'Nunito',sans-serif;font-size:.88rem;font-weight:700;transition:all .2s;white-space:nowrap}
+.back-btn:hover{background:rgba(255,255,255,.26)}
+.sec-ttl{flex:1}
+.sec-ttl h2{font-family:'Baloo 2',cursive;font-size:1.75rem;font-weight:800;color:var(--gold);text-shadow:1px 2px 6px rgba(0,0,0,.5)}
+.sec-icon{font-size:2.3rem}
+
+/* CONTENT AREA */
+.sc{flex:1;padding:8px 20px 20px;max-width:980px;margin:0 auto;width:100%}
+
+/* TIP BOX */
+.tip{background:rgba(212,160,23,.11);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:9px 13px;margin-bottom:14px;color:var(--goldl);font-size:.83rem;font-style:italic}
+.tip::before{content:'💡 '}
+
+/* GENERIC CARD */
+.card{background:var(--warm);border-radius:14px;padding:18px 20px;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+
+/* BUTTONS */
+.btn{display:inline-block;padding:9px 18px;border-radius:8px;border:none;cursor:pointer;font-family:'Baloo 2',cursive;font-weight:700;font-size:.9rem;transition:all .2s}
+.btn-g{background:var(--jg);color:#fff}.btn-g:hover{background:var(--jl);transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:var(--jd)}.btn-gold:hover{background:var(--goldl);transform:translateY(-1px)}
+
+/* REVEAL */
+.rv{display:none;margin-top:10px;padding:12px 14px;border-radius:10px;animation:sd .3s ease}
+.rv-g{background:#e8f5ec;border-left:4px solid var(--jg)}
+.rv-gold{background:#fff8e8;border-left:4px solid var(--gold)}
+@keyframes sd{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== S1 HISTORIA ===== */
+.timeline{display:flex;flex-direction:column;gap:11px}
+.ti{background:var(--warm);border-radius:13px;padding:14px 18px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 3px 12px rgba(0,0,0,.25)}
+.ti-num{width:38px;height:38px;min-width:38px;background:var(--jg);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',cursive;font-weight:800;font-size:1rem}
+.ti-body{flex:1}
+.ti-title{font-weight:700;font-size:.97rem;color:var(--txt);margin-bottom:6px}
+.ti-desc{font-size:.87rem;color:var(--mid);margin-bottom:9px;line-height:1.5}
+
+/* ===== S2 PERSONAJES ===== */
+.chars-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.cc{background:var(--warm);border-radius:14px;padding:14px 10px;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.25)}
+.cc-emoji{font-size:3.2rem;display:block;margin-bottom:6px}
+.cc-name{font-family:'Baloo 2',cursive;font-weight:800;font-size:1rem;color:var(--jm);margin-bottom:3px}
+.cc-role{font-size:.75rem;color:var(--mid);margin-bottom:6px;font-style:italic}
+.cc-gen{display:inline-block;font-size:.68rem;padding:2px 8px;border-radius:10px;font-weight:700;margin-bottom:8px}
+.cc-gen.f{background:#fce4ec;color:#b71c1c}
+.cc-gen.m{background:#e3f2fd;color:#0d47a1}
+.cc-btns{display:flex;flex-direction:column;gap:5px}
+.cc-btn{width:100%;padding:6px 8px;border-radius:7px;border:none;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;font-size:.77rem;transition:all .18s}
+.cc-btn.adj{background:var(--jg);color:#fff}.cc-btn.adj:hover{background:var(--jl)}
+.cc-btn.qst{background:var(--gold);color:var(--jd)}.cc-btn.qst:hover{background:var(--goldl)}
+.cc-rv{display:none;text-align:left;margin-top:7px;padding:9px 10px;border-radius:8px;font-size:.8rem;animation:sd .3s ease;line-height:1.5}
+.cc-rv.adj-rv{background:#e8f5ec;border-left:3px solid var(--jg)}
+.cc-rv.q-rv{background:#fff8e8;border-left:3px solid var(--gold)}
+
+/* ===== S3 VALORES ===== */
+.val-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.vc{background:var(--warm);border-radius:14px;padding:16px;box-shadow:0 3px 12px rgba(0,0,0,.25);display:flex;flex-direction:column;min-height:170px}
+.vc-sit{font-weight:700;font-size:.92rem;color:var(--txt);flex:1;margin-bottom:10px;line-height:1.45}
+.vc-hidden{display:none;animation:sd .3s ease}
+.vc-tag{display:inline-block;background:var(--jg);color:#fff;padding:3px 10px;border-radius:12px;font-size:.78rem;font-weight:700;margin-bottom:6px}
+.vc-link{font-size:.8rem;color:var(--mid);font-style:italic;line-height:1.45}
+
+/* ===== S4 KIPLING ===== */
+.kip-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.kc{background:var(--warm);border-radius:14px;padding:18px;box-shadow:0 3px 12px rgba(0,0,0,.25)}
+.kc h3{font-family:'Baloo 2',cursive;font-size:1.05rem;color:var(--jm);margin-bottom:9px;display:flex;align-items:center;gap:7px}
+.kc p{font-size:.9rem;color:var(--mid);line-height:1.65}
+.kc-quote{grid-column:1/-1;background:linear-gradient(135deg,var(--jm) 0%,var(--jd) 100%);color:var(--cream);border:2px solid var(--gold)}
+.kc-quote h3{color:var(--gold)}
+.quote-text{font-style:italic;font-size:.97rem;line-height:1.75;color:var(--cream);border-left:3px solid var(--gold);padding-left:14px;margin:8px 0}
+.kc-ref{grid-column:1/-1;background:linear-gradient(135deg,#fff8e8 0%,#fff3d4 100%);border:2px solid var(--gold)}
+.kc-ref h3{color:var(--brown)}
+
+/* ===== S5 DILEMAS ===== */
+.dil-list{display:flex;flex-direction:column;gap:13px}
+.dc{background:var(--warm);border-radius:14px;padding:18px;box-shadow:0 3px 12px rgba(0,0,0,.25)}
+.dc-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.dc-num{width:34px;height:34px;min-width:34px;background:var(--jg);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',cursive;font-weight:800;font-size:.95rem}
+.dc-scene{font-size:.83rem;color:var(--mid);font-style:italic;margin-bottom:5px}
+.dc-q{font-weight:700;font-size:.97rem;color:var(--txt);line-height:1.4}
+.dc-opts{display:flex;gap:9px;margin-bottom:10px;flex-wrap:wrap}
+.dc-opt{flex:1;min-width:170px;padding:9px 13px;border-radius:9px;background:#f0f4f0;border:2px solid #ddd;font-size:.87rem;line-height:1.35}
+.dc-opt .ol{font-family:'Baloo 2',cursive;font-weight:800;color:var(--jg);margin-right:5px}
+
+/* ===== S6 LEY ===== */
+.ley-wrap{display:flex;flex-direction:column;gap:14px}
+.ley-dots{display:flex;gap:7px;align-items:center;padding:4px 0}
+.ley-dot{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.25);transition:all .3s;cursor:default}
+.ley-dot.active{background:var(--gold);transform:scale(1.35)}
+.ley-dot.done{background:var(--jl)}
+.ley-lbl{color:rgba(255,255,255,.55);font-size:.8rem;margin-left:4px}
+.ley-card{background:var(--warm);border-radius:16px;padding:28px 24px;box-shadow:0 4px 20px rgba(0,0,0,.35);min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
+.ley-qnum{font-family:'Baloo 2',cursive;font-size:.75rem;color:var(--jg);font-weight:700;letter-spacing:2px;margin-bottom:8px;text-transform:uppercase}
+.ley-qtext{font-family:'Baloo 2',cursive;font-size:1.35rem;font-weight:700;color:var(--jm);line-height:1.45;flex:1;margin-bottom:18px}
+.ley-nav{display:flex;justify-content:space-between;align-items:center}
+.ley-close{background:linear-gradient(135deg,var(--jm) 0%,var(--jd) 100%);border:2px solid var(--gold);border-radius:16px;padding:22px;text-align:center;display:none;color:var(--cream)}
+.ley-close h3{font-family:'Baloo 2',cursive;font-size:1.25rem;color:var(--gold);margin-bottom:8px}
+.ley-close p{font-size:.9rem;opacity:.85;line-height:1.6}
+
+/* ===== TEST ===== */
+.test-top{text-align:center;padding:10px 0 8px}
+.test-score{font-family:'Baloo 2',cursive;font-size:1.05rem;color:var(--gold);background:rgba(0,0,0,.3);display:inline-block;padding:5px 18px;border-radius:20px;border:1px solid var(--gold)}
+.test-bar{height:5px;background:rgba(255,255,255,.18);border-radius:3px;margin:10px 0 12px;overflow:hidden}
+.test-fill{height:100%;background:var(--gold);border-radius:3px;transition:width .4s ease;width:0%}
+.tcard{background:var(--warm);border-radius:16px;padding:22px;box-shadow:0 4px 20px rgba(0,0,0,.35)}
+.tq-cat{font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--jg);margin-bottom:7px}
+.tq-text{font-family:'Baloo 2',cursive;font-size:1.25rem;font-weight:700;color:var(--txt);margin-bottom:18px;line-height:1.4}
+.t-opts{display:flex;flex-direction:column;gap:9px;margin-bottom:14px}
+.t-opt{padding:13px 16px;border-radius:10px;border:2px solid #ddd;background:#f8f8f8;cursor:pointer;transition:all .18s;font-size:.93rem;font-weight:600;text-align:left;display:flex;align-items:center;gap:9px}
+.t-opt:hover:not([disabled]){border-color:var(--jg);background:#e8f5ec}
+.t-opt[disabled]{cursor:default}
+.t-opt .ol{width:26px;height:26px;min-width:26px;border-radius:50%;background:var(--jg);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',cursive;font-weight:800;font-size:.85rem}
+.t-opt.ok{border-color:var(--ok);background:#e8f8f0}
+.t-opt.ok .ol{background:var(--ok)}
+.t-opt.ko{border-color:var(--err);background:#fdf0f0}
+.t-opt.ko .ol{background:var(--err)}
+.t-fb{display:none;padding:12px 15px;border-radius:10px;margin-top:4px;font-size:.88rem;font-weight:600;animation:sd .3s ease;line-height:1.5}
+.t-fb.ok-fb{background:#e8f8f0;border-left:4px solid var(--ok)}
+.t-fb.ko-fb{background:#fdf0f0;border-left:4px solid var(--err)}
+.t-next{display:none;margin-top:14px}
+/* Result */
+.t-result{display:none;text-align:center;padding:28px 16px}
+.res-emo{font-size:3.8rem;margin-bottom:14px}
+.res-score{font-family:'Baloo 2',cursive;font-size:3rem;font-weight:800;color:var(--gold);text-shadow:2px 4px 10px rgba(0,0,0,.3)}
+.res-msg{font-family:'Baloo 2',cursive;font-size:1.25rem;color:var(--cream);margin:10px 0}
+.res-detail{color:rgba(255,255,255,.65);font-size:.92rem;margin-bottom:22px}
+
+@media(max-width:700px){
+  .chars-grid{grid-template-columns:repeat(2,1fr)}
+  .val-grid{grid-template-columns:1fr}
+  .kip-grid{grid-template-columns:1fr}
+  .nav-grid{grid-template-columns:repeat(2,1fr)}
+  .home-title{font-size:2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- =============================== HOME =============================== -->
+<div class="screen active" id="s-home">
+  <div class="home-head">
+    <div class="home-title">📽️ Aprendemos con el cine</div>
+    <div class="home-sub">El Libro de la Selva</div>
+    <span class="badge">🎬 Jon Favreau · 2016 · Basada en R. Kipling</span>
+  </div>
+  <div class="nav-grid">
+    <div class="nc" onclick="goTo('s-historia')">
+      <span class="ni">🗺️</span>
+      <div class="nn">Sección 1</div>
+      <div class="nt">La historia</div>
+    </div>
+    <div class="nc" onclick="goTo('s-personajes')">
+      <span class="ni">🐾</span>
+      <div class="nn">Sección 2</div>
+      <div class="nt">Los personajes</div>
+    </div>
+    <div class="nc" onclick="goTo('s-valores')">
+      <span class="ni">⚖️</span>
+      <div class="nn">Sección 3</div>
+      <div class="nt">Los valores en juego</div>
+    </div>
+    <div class="nc" onclick="goTo('s-kipling')">
+      <span class="ni">📖</span>
+      <div class="nn">Sección 4</div>
+      <div class="nt">Rudyard Kipling</div>
+    </div>
+    <div class="nc" onclick="goTo('s-dilemas')">
+      <span class="ni">🧠</span>
+      <div class="nn">Sección 5</div>
+      <div class="nt">¿Qué harías tú?</div>
+    </div>
+    <div class="nc" onclick="goTo('s-ley')">
+      <span class="ni">📜</span>
+      <div class="nn">Sección 6</div>
+      <div class="nt">Nuestra Ley de la Selva</div>
+    </div>
+    <div class="nc test-nc" onclick="goTo('s-test')">
+      <span class="ni">✅</span>
+      <div class="nn">Test Final</div>
+      <div class="nt">¿Cuánto sabes de la selva? — 10 preguntas</div>
+    </div>
+  </div>
+</div>
+
+<!-- =============================== S1: HISTORIA =============================== -->
+<div class="screen" id="s-historia">
+  <div class="sec-head">
+    <button class="back-btn" onclick="goTo('s-home')">← Menú</button>
+    <div class="sec-ttl"><h2>🗺️ La historia</h2></div>
+  </div>
+  <div class="sc">
+    <div class="tip">Presenta cada momento pulsando el botón. El alumnado responde en voz alta antes de revelar la pregunta.</div>
+    <div class="timeline">
+
+      <div class="ti">
+        <div class="ti-num">1</div>
+        <div class="ti-body">
+          <div class="ti-title">🐺 Mowgli vive con la manada de lobos</div>
+          <div class="ti-desc">Un niño humano criado por lobos en la selva. Diferente a todos, pero aceptado como uno más de la familia.</div>
+          <button class="btn btn-gold" onclick="rv(this)">Pregunta para el aula →</button>
+          <div class="rv rv-gold">¿Has sentido alguna vez que eras diferente en un grupo pero te aceptaron igual? ¿Cómo te sentiste?</div>
+        </div>
+      </div>
+
+      <div class="ti">
+        <div class="ti-num">2</div>
+        <div class="ti-body">
+          <div class="ti-title">🐯 Shere Khan amenaza a la manada</div>
+          <div class="ti-desc">El tigre exige que le entreguen a Mowgli. Para proteger a su familia, Mowgli decide marcharse de la selva solo.</div>
+          <button class="btn btn-gold" onclick="rv(this)">Pregunta para el aula →</button>
+          <div class="rv rv-gold">¿Has tomado alguna vez una decisión difícil para no perjudicar a los que quieres? ¿Fue fácil?</div>
+        </div>
+      </div>
+
+      <div class="ti">
+        <div class="ti-num">3</div>
+        <div class="ti-body">
+          <div class="ti-title">💧 La tregua del agua</div>
+          <div class="ti-desc">Durante la gran sequía, todos los animales beben juntos en el mismo río, sin atacarse. Ni depredadores ni presas. La Ley de la Selva lo manda.</div>
+          <button class="btn btn-gold" onclick="rv(this)">Pregunta para el aula →</button>
+          <div class="rv rv-gold">¿Conocéis algún momento en el deporte o en el colegio en que rivales se tratan con respeto y dejan de competir? ¿Cuándo ocurre eso?</div>
+        </div>
+      </div>
+
+      <div class="ti">
+        <div class="ti-num">4</div>
+        <div class="ti-body">
+          <div class="ti-title">🐻 Baloo convence a Mowgli</div>
+          <div class="ti-desc">Baloo se hace amigo de Mowgli y le pide que le ayude a conseguir miel a cambio de protegerle. Mowgli acepta, pero ¿es eso un trato justo?</div>
+          <button class="btn btn-gold" onclick="rv(this)">Pregunta para el aula →</button>
+          <div class="rv rv-gold">¿Alguien os ha pedido alguna vez un favor prometiéndoos algo a cambio que luego no cumplió? ¿Cómo os sentisteis?</div>
+        </div>
+      </div>
+
+      <div class="ti">
+        <div class="ti-num">5</div>
+        <div class="ti-body">
+          <div class="ti-title">🐍 Kaa hipnotiza a Mowgli</div>
+          <div class="ti-desc">La serpiente Kaa atrae a Mowgli con palabras suaves y una historia fascinante sobre su pasado. Mientras habla, lo atrapa.</div>
+          <button class="btn btn-gold" onclick="rv(this)">Pregunta para el aula →</button>
+          <div class="rv rv-gold">¿Conocéis a alguien que convence con palabras muy bonitas pero que en el fondo no os ayuda? ¿Cómo se nota la diferencia?</div>
+        </div>
+      </div>
+
+      <div class="ti">
+        <div class="ti-num">6</div>
+        <div class="ti-body">
+          <div class="ti-title">🦧 El Rey Louie quiere el secreto del fuego</div>
+          <div class="ti-desc">El enorme orangután quiere que Mowgli le enseñe a usar el fuego para tener más poder que nadie. No quiere aprender: quiere lo que tienen otros.</div>
+          <button class="btn btn-gold" onclick="rv(this)">Pregunta para el aula →</button>
+          <div class="rv rv-gold">¿Conocéis a alguien que quiere el poder o el reconocimiento de otros sin esforzarse? ¿Qué problema trae eso al grupo?</div>
+        </div>
+      </div>
+
+      <div class="ti">
+        <div class="ti-num">7</div>
+        <div class="ti-body">
+          <div class="ti-title">🐺 Akela muere y la manada pierde su líder</div>
+          <div class="ti-desc">Shere Khan mata a Akela, el lobo líder, para imponer su ley por el miedo. La manada queda sin referencia y sin dirección.</div>
+          <button class="btn btn-gold" onclick="rv(this)">Pregunta para el aula →</button>
+          <div class="rv rv-gold">¿Qué pasa en un equipo cuando se pierde al líder que todos respetaban? ¿Habéis vivido algo así en clase o en el deporte?</div>
+        </div>
+      </div>
+
+      <div class="ti">
+        <div class="ti-num">8</div>
+        <div class="ti-body">
+          <div class="ti-title">🔥 Mowgli regresa y vence a Shere Khan</div>
+          <div class="ti-desc">Mowgli no usa la fuerza bruta. Usa su inteligencia y el fuego para tender una trampa al tigre. Demuestra que el más listo puede vencer al más fuerte.</div>
+          <button class="btn btn-gold" onclick="rv(this)">Pregunta para el aula →</button>
+          <div class="rv rv-gold">¿Cuándo ha sido más importante la inteligencia o la creatividad que la fuerza física? ¿Podéis poner algún ejemplo del deporte o de la vida?</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- =============================== S2: PERSONAJES =============================== -->
+<div class="screen" id="s-personajes">
+  <div class="sec-head">
+    <button class="back-btn" onclick="goTo('s-home')">← Menú</button>
+    <div class="sec-ttl"><h2>🐾 Los personajes</h2></div>
+  </div>
+  <div class="sc">
+    <div class="tip">Muestra cada personaje. Pide al alumnado que diga adjetivos en voz alta antes de revelar los propuestos. Luego abre el debate con la pregunta.</div>
+    <div class="chars-grid">
+
+      <!-- Mowgli -->
+      <div class="cc">
+        <span class="cc-emoji">🧒🏽</span>
+        <div class="cc-name">Mowgli</div>
+        <div class="cc-role">El niño de la selva</div>
+        <span class="cc-gen m">♂ Masculino</span>
+        <div class="cc-btns">
+          <button class="cc-btn adj" onclick="ccRv(this,'adj')">Ver adjetivos</button>
+          <button class="cc-btn qst" onclick="ccRv(this,'q')">Pregunta de debate</button>
+        </div>
+        <div class="cc-rv adj-rv">🟢 <strong>Curioso · Valiente · Creativo</strong></div>
+        <div class="cc-rv q-rv">¿Te has sentido alguna vez diferente en un grupo pero has acabado siendo aceptado? ¿Qué cambió?</div>
+      </div>
+
+      <!-- Bagheera -->
+      <div class="cc">
+        <span class="cc-emoji">🐈‍⬛</span>
+        <div class="cc-name">Bagheera</div>
+        <div class="cc-role">La pantera negra</div>
+        <span class="cc-gen m">♂ Masculino</span>
+        <div class="cc-btns">
+          <button class="cc-btn adj" onclick="ccRv(this,'adj')">Ver adjetivos</button>
+          <button class="cc-btn qst" onclick="ccRv(this,'q')">Pregunta de debate</button>
+        </div>
+        <div class="cc-rv adj-rv">🟢 <strong>Responsable · Exigente · Leal</strong></div>
+        <div class="cc-rv q-rv">¿Tienes a alguien así en tu vida, que te exige porque cree en ti? ¿Cómo se nota que te exige por tu bien?</div>
+      </div>
+
+      <!-- Baloo -->
+      <div class="cc">
+        <span class="cc-emoji">🐻</span>
+        <div class="cc-name">Baloo</div>
+        <div class="cc-role">El oso amigo</div>
+        <span class="cc-gen m">♂ Masculino</span>
+        <div class="cc-btns">
+          <button class="cc-btn adj" onclick="ccRv(this,'adj')">Ver adjetivos</button>
+          <button class="cc-btn qst" onclick="ccRv(this,'q')">Pregunta de debate</button>
+        </div>
+        <div class="cc-rv adj-rv">🟢 <strong>Divertido · Generoso · Algo perezoso</strong></div>
+        <div class="cc-rv q-rv">¿Crees que el juego tiene que tener siempre un objetivo, o a veces basta con pasarlo bien? ¿Dónde está el límite?</div>
+      </div>
+
+      <!-- Raksha -->
+      <div class="cc">
+        <span class="cc-emoji">🐺</span>
+        <div class="cc-name">Raksha</div>
+        <div class="cc-role">La madre loba</div>
+        <span class="cc-gen f">♀ Femenino</span>
+        <div class="cc-btns">
+          <button class="cc-btn adj" onclick="ccRv(this,'adj')">Ver adjetivos</button>
+          <button class="cc-btn qst" onclick="ccRv(this,'q')">Pregunta de debate</button>
+        </div>
+        <div class="cc-rv adj-rv">🟢 <strong>Protectora · Valiente · Justa</strong></div>
+        <div class="cc-rv q-rv">¿Cuándo has defendido a alguien que lo necesitaba, aunque fuera difícil o arriesgado?</div>
+      </div>
+
+      <!-- Kaa -->
+      <div class="cc">
+        <span class="cc-emoji">🐍</span>
+        <div class="cc-name">Kaa</div>
+        <div class="cc-role">La serpiente</div>
+        <span class="cc-gen f">♀ Femenino</span>
+        <div class="cc-btns">
+          <button class="cc-btn adj" onclick="ccRv(this,'adj')">Ver adjetivos</button>
+          <button class="cc-btn qst" onclick="ccRv(this,'q')">Pregunta de debate</button>
+        </div>
+        <div class="cc-rv adj-rv">🔴 <strong>Seductora · Engañosa · Peligrosa</strong></div>
+        <div class="cc-rv q-rv">¿Cómo se distingue a alguien que te ayuda de verdad de alguien que solo usa palabras bonitas para conseguir algo?</div>
+      </div>
+
+      <!-- Akela -->
+      <div class="cc">
+        <span class="cc-emoji">🐺</span>
+        <div class="cc-name">Akela</div>
+        <div class="cc-role">El lobo líder</div>
+        <span class="cc-gen m">♂ Masculino</span>
+        <div class="cc-btns">
+          <button class="cc-btn adj" onclick="ccRv(this,'adj')">Ver adjetivos</button>
+          <button class="cc-btn qst" onclick="ccRv(this,'q')">Pregunta de debate</button>
+        </div>
+        <div class="cc-rv adj-rv">🟢 <strong>Justo · Respetado · Honrado</strong></div>
+        <div class="cc-rv q-rv">¿Qué diferencia hay entre alguien a quien se obedece por miedo y alguien a quien se sigue porque se le respeta?</div>
+      </div>
+
+      <!-- Shere Khan -->
+      <div class="cc">
+        <span class="cc-emoji">🐯</span>
+        <div class="cc-name">Shere Khan</div>
+        <div class="cc-role">El tigre villano</div>
+        <span class="cc-gen m">♂ Masculino</span>
+        <div class="cc-btns">
+          <button class="cc-btn adj" onclick="ccRv(this,'adj')">Ver adjetivos</button>
+          <button class="cc-btn qst" onclick="ccRv(this,'q')">Pregunta de debate</button>
+        </div>
+        <div class="cc-rv adj-rv">🔴 <strong>Poderoso · Cruel · Cobarde en el fondo</strong></div>
+        <div class="cc-rv q-rv">¿Por qué crees que quienes usan el miedo para mandar suelen tener, en el fondo, mucho miedo ellos mismos?</div>
+      </div>
+
+      <!-- Rey Louie -->
+      <div class="cc">
+        <span class="cc-emoji">🦧</span>
+        <div class="cc-name">Rey Louie</div>
+        <div class="cc-role">El orangután</div>
+        <span class="cc-gen m">♂ Masculino</span>
+        <div class="cc-btns">
+          <button class="cc-btn adj" onclick="ccRv(this,'adj')">Ver adjetivos</button>
+          <button class="cc-btn qst" onclick="ccRv(this,'q')">Pregunta de debate</button>
+        </div>
+        <div class="cc-rv adj-rv">🔴 <strong>Ambicioso · Envidioso · Falso</strong></div>
+        <div class="cc-rv q-rv">¿Conocéis a alguien que quiere ser el líder solo por serlo, sin ganárselo? ¿Qué pasa cuando ese tipo de persona manda?</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- =============================== S3: VALORES =============================== -->
+<div class="screen" id="s-valores">
+  <div class="sec-head">
+    <button class="back-btn" onclick="goTo('s-home')">← Menú</button>
+    <div class="sec-ttl"><h2>⚖️ Los valores en juego</h2></div>
+  </div>
+  <div class="sc">
+    <div class="tip">Lee cada situación en voz alta. El alumnado debate qué valor está en juego. Luego pulsa para revelar la respuesta y la conexión con la película.</div>
+    <div class="val-grid">
+
+      <div class="vc">
+        <div class="vc-sit">⚽ Un compañero del equipo contrario se lesiona y los jugadores paran el partido sin que el árbitro lo pida.</div>
+        <button class="btn btn-g" onclick="valRv(this)">Revelar valor →</button>
+        <div class="vc-hidden">
+          <span class="vc-tag">Fair play</span>
+          <div class="vc-link">Como la tregua del agua: cuando algo más importante que ganar obliga a parar. El deporte también tiene sus leyes no escritas.</div>
+        </div>
+      </div>
+
+      <div class="vc">
+        <div class="vc-sit">😤 El capitán del equipo grita y culpa a quien falla, en lugar de animarle o ayudarle a mejorar.</div>
+        <button class="btn btn-g" onclick="valRv(this)">Revelar valor →</button>
+        <div class="vc-hidden">
+          <span class="vc-tag" style="background:var(--err)">Liderazgo tóxico</span>
+          <div class="vc-link">Igual que Shere Khan: el miedo puede conseguir obediencia, pero nunca lealtad real ni compromiso.</div>
+        </div>
+      </div>
+
+      <div class="vc">
+        <div class="vc-sit">💡 El jugador más pequeño del equipo resuelve una situación difícil que los más fuertes no habían podido superar.</div>
+        <button class="btn btn-g" onclick="valRv(this)">Revelar valor →</button>
+        <div class="vc-hidden">
+          <span class="vc-tag">Creatividad e inteligencia</span>
+          <div class="vc-link">Exactamente lo que hace Mowgli. Sus "trucos" humanos valen más que la fuerza bruta de Shere Khan.</div>
+        </div>
+      </div>
+
+      <div class="vc" style="border:2px solid #e91e8c22">
+        <div class="vc-sit">
+          <span style="display:inline-block;background:#fce4ec;color:#b71c1c;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:10px;margin-bottom:7px">⚧ Actividad sobre igualdad</span><br>
+          👧 En un partido, una chica propone una estrategia. Algunos compañeros no le hacen caso porque es una chica. Siguen su propio plan, fallan. Al final, la estrategia de ella habría funcionado. ¿Eso es justo? ¿Cómo se llama esa actitud?
+        </div>
+        <button class="btn btn-g" onclick="valRv(this)">Revelar valor →</button>
+        <div class="vc-hidden">
+          <span class="vc-tag" style="background:#b71c1c">Machismo en el deporte</span>
+          <div class="vc-link" style="margin-top:6px"><strong>El machismo</strong> es cuando se menosprecia a alguien por ser mujer, aunque tenga razón. En el deporte ocurre constantemente: se cuestiona la autoridad, la capacidad o la inteligencia de las chicas solo por serlo. Raksha planta cara a Shere Khan sin que nadie le dé permiso, y nadie le cuestiona si es capaz. El valor, la inteligencia y el liderazgo no tienen sexo.</div>
+        </div>
+      </div>
+
+      <div class="vc">
+        <div class="vc-sit">📋 El árbitro comete un error que perjudica a un equipo. El equipo afectado protesta, pero acepta la decisión y sigue jugando.</div>
+        <button class="btn btn-g" onclick="valRv(this)">Revelar valor →</button>
+        <div class="vc-hidden">
+          <span class="vc-tag">Respeto a las normas</span>
+          <div class="vc-link">La Ley de la Selva existe aunque duela. Sin normas compartidas, no hay juego posible, igual que sin Akela no hay manada.</div>
+        </div>
+      </div>
+
+      <div class="vc">
+        <div class="vc-sit">🏅 Un jugador solo piensa en su marcador personal y en quedar bien, aunque eso perjudique al equipo.</div>
+        <button class="btn btn-g" onclick="valRv(this)">Revelar valor →</button>
+        <div class="vc-hidden">
+          <span class="vc-tag" style="background:var(--err)">Individualismo</span>
+          <div class="vc-link">Como el Rey Louie: quiere el poder para él, no para su manada. "La fuerza del lobo es la manada, y la fuerza de la manada es el lobo."</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- =============================== S4: KIPLING =============================== -->
+<div class="screen" id="s-kipling">
+  <div class="sec-head">
+    <button class="back-btn" onclick="goTo('s-home')">← Menú</button>
+    <div class="sec-ttl"><h2>📖 Rudyard Kipling</h2></div>
+  </div>
+  <div class="sc">
+    <div class="tip">Lee o comenta cada tarjeta en voz alta. Deja que el alumnado reaccione antes de continuar. La pregunta final es para debate abierto.</div>
+    <div class="kip-grid">
+
+      <div class="kc">
+        <h3>🌍 ¿Quién fue?</h3>
+        <p>Rudyard Kipling nació en 1865 en Bombay, India, cuando era colonia británica. Vivió entre dos mundos: el de los colonizadores ingleses y el de la India que le rodeaba. Esa sensación de no pertenecer del todo a ninguno de los dos mundos es la misma que siente Mowgli en la selva.</p>
+      </div>
+
+      <div class="kc">
+        <h3>📚 El libro de la Selva</h3>
+        <p>Lo publicó en 1894. No lo escribió como un cuento de aventuras: cada historia esconde una reflexión sobre las normas, el poder, la supervivencia y la identidad. La selva no es solo un escenario. Es una metáfora de la sociedad humana.</p>
+      </div>
+
+      <div class="kc">
+        <h3>🏆 Premio Nobel de Literatura</h3>
+        <p>En 1907, Kipling se convirtió en el primer escritor en lengua inglesa en recibir el Premio Nobel de Literatura. Lo recibieron en Suecia. Tenía 41 años. Era el reconocimiento más importante que existía para un escritor en el mundo.</p>
+      </div>
+
+      <div class="kc">
+        <h3>🎬 Del papel a la pantalla</h3>
+        <p>El libro ha dado lugar a una versión animada de Disney en 1967 y a la película que habéis visto, de 2016. Jon Favreau (el director) tomó la historia original pero añadió más oscuridad, más peligro y personajes más complejos, especialmente las dos protagonistas femeninas: Raksha y Kaa.</p>
+      </div>
+
+      <div class="kc kc-quote">
+        <h3>✍️ La Ley de la Selva — Rudyard Kipling (1894)</h3>
+        <div class="quote-text">
+          "Esta es la Ley de la Selva, tan antigua y verdadera como el cielo.<br>
+          El lobo que la respeta prospera; el que la rompe, perece.<br>
+          Como la enredadera que rodea el tronco, la Ley avanza y retrocede:<br>
+          la fuerza de la manada es el lobo, y la fuerza del lobo es la manada."
+        </div>
+        <p style="font-size:.8rem;opacity:.65;margin-top:6px">— Rudyard Kipling, <em>El libro de la Selva</em>, 1894</p>
+      </div>
+
+      <div class="kc kc-ref">
+        <h3>🤔 Pregunta para reflexionar</h3>
+        <p style="color:var(--txt);font-weight:700;font-size:.97rem;margin-bottom:10px">¿Por qué alguien escribe sobre animales para hablar de personas?</p>
+        <p style="margin-bottom:12px">Kipling usa animales porque así puede hablar de cosas difíciles sin que nadie se sienta atacado directamente. Los lobos, el tigre y la pantera representan tipos de personas que todos conocemos. ¿Qué tiene la selva que también tiene un cole, un barrio o un equipo? Normas, líderes, rivales, lealtad, miedo y respeto. La selva es una sociedad en miniatura.</p>
+        <p style="margin-bottom:12px;font-weight:700;color:var(--jm)">¿Cuáles de las leyes de la selva funcionarían también en vuestra clase de EF?</p>
+        <button class="btn btn-g" onclick="rv(this)" style="margin-bottom:4px">Ver respuesta →</button>
+        <div class="rv rv-g">
+          <strong>Algunas que encajan perfectamente:</strong><br><br>
+          🐺 <em>"La fuerza de la manada es el lobo, y la fuerza del lobo es la manada."</em> → En EF nadie gana solo. El equipo necesita a cada persona, y cada persona necesita al equipo.<br><br>
+          💧 <em>La tregua del agua.</em> → Cuando alguien se lesiona o hay un problema grave, se para todo. El juego puede esperar.<br><br>
+          ⚖️ <em>La Ley está por encima de todos.</em> → Las normas del juego valen para todos por igual, da igual quién sea el más fuerte o el más popular.<br><br>
+          ¿Se os ocurren más? ¿Hay alguna ley de la selva que NO funcionaría en vuestro cole? ¿Por qué?
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- =============================== S5: DILEMAS =============================== -->
+<div class="screen" id="s-dilemas">
+  <div class="sec-head">
+    <button class="back-btn" onclick="goTo('s-home')">← Menú</button>
+    <div class="sec-ttl"><h2>🧠 ¿Qué harías tú?</h2></div>
+  </div>
+  <div class="sc">
+    <div class="tip">Lee el dilema y las opciones. El alumnado vota a mano alzada. Después pulsa para revelar la reflexión y abre el debate.</div>
+    <div class="dil-list">
+
+      <div class="dc">
+        <div class="dc-head">
+          <div class="dc-num">1</div>
+          <div>
+            <div class="dc-scene">📍 Escena: Mowgli debe elegir entre quedarse con su manada o marcharse para que Shere Khan no les haga daño.</div>
+            <div class="dc-q">Si fueras Mowgli, ¿qué harías?</div>
+          </div>
+        </div>
+        <div class="dc-opts">
+          <div class="dc-opt"><span class="ol">A</span> Me quedaría con mi manada aunque hubiera peligro para todos.</div>
+          <div class="dc-opt"><span class="ol">B</span> Me marcharía para protegerles, aunque eso me doliera.</div>
+        </div>
+        <button class="btn btn-gold" onclick="rv(this)">Revelar reflexión →</button>
+        <div class="rv rv-gold">A veces proteger a los demás significa alejarse de lo que más quieres. ¿Eso es valentía o rendición? ¿El deporte os ha puesto alguna vez en una situación parecida, en que lo mejor para el equipo no era lo mejor para vosotros?</div>
+      </div>
+
+      <div class="dc">
+        <div class="dc-head">
+          <div class="dc-num">2</div>
+          <div>
+            <div class="dc-scene">📍 Escena: Bagheera se aleja de Mowgli porque este no le hace caso y actúa de forma impulsiva.</div>
+            <div class="dc-q">Si fueras Bagheera, ¿qué harías?</div>
+          </div>
+        </div>
+        <div class="dc-opts">
+          <div class="dc-opt"><span class="ol">A</span> Le dejaba solo. Que aprenda de sus errores.</div>
+          <div class="dc-opt"><span class="ol">B</span> Seguía protegiéndole aunque se enfadase conmigo.</div>
+        </div>
+        <button class="btn btn-gold" onclick="rv(this)">Revelar reflexión →</button>
+        <div class="rv rv-gold">¿Cuándo es mejor dejar que alguien cometa un error para que aprenda, y cuándo hay que intervenir? En un equipo, ¿cuántas veces ayudas a alguien antes de que sea responsabilidad suya?</div>
+      </div>
+
+      <div class="dc">
+        <div class="dc-head">
+          <div class="dc-num">3</div>
+          <div>
+            <div class="dc-scene">📍 Escena: Raksha planta cara a Shere Khan para defender a Mowgli, aunque sabe que el tigre es más fuerte que ella.</div>
+            <div class="dc-q">Si fueras Raksha, ¿qué harías?</div>
+          </div>
+        </div>
+        <div class="dc-opts">
+          <div class="dc-opt"><span class="ol">A</span> Me enfrentaría aunque supiera que puedo perder.</div>
+          <div class="dc-opt"><span class="ol">B</span> Buscaría otra salida para no arriesgarme.</div>
+        </div>
+        <button class="btn btn-gold" onclick="rv(this)">Revelar reflexión →</button>
+        <div class="rv rv-gold">Defender lo justo tiene un coste. ¿Merece la pena siempre? ¿Conocéis situaciones en el deporte o en el cole donde alguien se ha arriesgado por defender a otro?</div>
+      </div>
+
+      <div class="dc">
+        <div class="dc-head">
+          <div class="dc-num">4</div>
+          <div>
+            <div class="dc-scene">📍 Escena: Baloo le pide a Mowgli que le consiga miel a cambio de enseñarle la selva y protegerle.</div>
+            <div class="dc-q">Si fueras Mowgli, ¿aceptarías ese trato?</div>
+          </div>
+        </div>
+        <div class="dc-opts">
+          <div class="dc-opt"><span class="ol">A</span> Sí, un trato es un trato y necesito ayuda.</div>
+          <div class="dc-opt"><span class="ol">B</span> No, ese trato no parece justo desde el principio.</div>
+        </div>
+        <button class="btn btn-gold" onclick="rv(this)">Revelar reflexión →</button>
+        <div class="rv rv-gold">¿Cuándo un favor se convierte en una trampa? ¿Hay diferencia entre ayudar a alguien y ayudar a alguien a cambio de algo? ¿Eso pasa en los equipos deportivos?</div>
+      </div>
+
+      <div class="dc">
+        <div class="dc-head">
+          <div class="dc-num">5</div>
+          <div>
+            <div class="dc-scene">📍 Escena: Mowgli usa el fuego para vencer a Shere Khan. Para ello cuenta con algo clave: la amistad con los elefantes, que rompen el muro de agua y crean las condiciones para que su plan funcione. No actúa solo.</div>
+            <div class="dc-q">¿Creéis que Mowgli tomó la decisión correcta? ¿Y podría haberlo conseguido sin la ayuda de los elefantes?</div>
+          </div>
+        </div>
+        <div class="dc-opts">
+          <div class="dc-opt"><span class="ol">A</span> Sí. Usó todos los recursos que tenía, incluida su red de aliados.</div>
+          <div class="dc-opt"><span class="ol">B</span> El fuego era demasiado peligroso. Debería haber buscado otra solución.</div>
+        </div>
+        <button class="btn btn-gold" onclick="rv(this)">Revelar reflexión →</button>
+        <div class="rv rv-gold">Mowgli no ganó solo. La victoria fue posible porque construyó alianzas: los elefantes, Baloo, Bagheera. En el deporte ocurre igual: los grandes resultados casi nunca son obra de una sola persona. ¿El fin justifica los medios? ¿Ganar a cualquier precio es realmente ganar? ¿Y qué habría pasado si sus aliados no hubieran estado ahí?</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- =============================== S6: LEY =============================== -->
+<div class="screen" id="s-ley">
+  <div class="sec-head">
+    <button class="back-btn" onclick="goTo('s-home')">← Menú</button>
+    <div class="sec-ttl"><h2>📜 Nuestra Ley de la Selva</h2></div>
+  </div>
+  <div class="sc">
+    <div class="tip">Muestra cada pregunta de una en una y deja que el debate fluya. Tú decides cuándo avanzar. La última pregunta lleva al cierre colectivo.</div>
+    <div class="ley-wrap">
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="ley-dots" id="ley-dots"></div>
+        <span class="ley-lbl" id="ley-lbl">Pregunta 1 de 6</span>
+      </div>
+      <div class="ley-card" id="ley-card">
+        <div class="ley-qnum" id="ley-qnum">PREGUNTA 1 DE 6</div>
+        <div class="ley-qtext" id="ley-qtext"></div>
+        <div class="ley-nav">
+          <button class="btn btn-g" onclick="leyPrev()" id="ley-prev" style="visibility:hidden">← Anterior</button>
+          <button class="btn btn-gold" onclick="leyNext()" id="ley-next">Siguiente →</button>
+        </div>
+      </div>
+      <div class="ley-close" id="ley-close">
+        <h3>📜 Ahora, creamos nuestra propia Ley</h3>
+        <p>Entre toda la clase vamos a acordar <strong>cinco leyes de Educación Física</strong>. Deben ser normas reales, que todos podamos cumplir, inspiradas en todo lo que hemos debatido. El profe las escribe en la pizarra. Cuando las tengamos las cinco, son nuestras. Son la Ley de nuestra selva.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =============================== TEST =============================== -->
+<div class="screen" id="s-test">
+  <div class="sec-head">
+    <button class="back-btn" onclick="goTo('s-home')">← Menú</button>
+    <div class="sec-ttl"><h2>✅ Test final</h2></div>
+  </div>
+  <div class="sc">
+    <div class="tip">Lee cada pregunta en voz alta. El alumnado responde a mano alzada. Pulsa la respuesta mayoritaria para ver si es correcta.</div>
+    <div class="test-top">
+      <span class="test-score" id="t-score">Puntos: 0 / 10</span>
+    </div>
+    <div class="test-bar"><div class="test-fill" id="t-bar"></div></div>
+    <div class="tcard" id="t-card">
+      <div class="tq-cat" id="t-cat"></div>
+      <div class="tq-text" id="t-q"></div>
+      <div class="t-opts" id="t-opts"></div>
+      <div class="t-fb" id="t-fb"></div>
+      <div class="t-next" id="t-next">
+        <button class="btn btn-g" onclick="testNext()">Siguiente pregunta →</button>
+      </div>
+    </div>
+    <div class="t-result" id="t-result">
+      <div class="res-emo" id="res-emo"></div>
+      <div class="res-score" id="res-score"></div>
+      <div class="res-msg" id="res-msg"></div>
+      <div class="res-detail" id="res-detail"></div>
+      <button class="btn btn-gold" onclick="resetTest()">Repetir test</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── NAVIGATION ───────────────────────────────────────────────────────────────
+function goTo(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  if (id === 's-ley') initLey();
+  if (id === 's-test') initTest();
+}
+
+// ─── GENERIC REVEAL ───────────────────────────────────────────────────────────
+function rv(btn) {
+  var box = btn.nextElementSibling;
+  if (!box) return;
+  if (box.style.display === 'block') {
+    box.style.display = 'none';
+    btn.textContent = btn.textContent.replace('▲', '→');
+  } else {
+    box.style.display = 'block';
+  }
+}
+
+// ─── CHARACTERS REVEAL ────────────────────────────────────────────────────────
+function ccRv(btn, type) {
+  var card = btn.closest('.cc');
+  var adjRv = card.querySelector('.adj-rv');
+  var qRv   = card.querySelector('.q-rv');
+  if (type === 'adj') {
+    adjRv.style.display = adjRv.style.display === 'block' ? 'none' : 'block';
+    qRv.style.display = 'none';
+  } else {
+    qRv.style.display = qRv.style.display === 'block' ? 'none' : 'block';
+    adjRv.style.display = 'none';
+  }
+}
+
+// ─── VALORES REVEAL ───────────────────────────────────────────────────────────
+function valRv(btn) {
+  var hidden = btn.nextElementSibling;
+  if (!hidden) return;
+  if (hidden.style.display === 'block') {
+    hidden.style.display = 'none';
+    btn.textContent = 'Revelar valor →';
+  } else {
+    hidden.style.display = 'block';
+    btn.textContent = 'Ocultar ▲';
+  }
+}
+
+// ─── SECCIÓN 6: LEY ───────────────────────────────────────────────────────────
+var leyQ = [
+  "En la película, la Ley de la Selva prohíbe matar durante la tregua del agua. ¿Existe alguna norma así en vuestros partidos o en el recreo? ¿Se cumple siempre?",
+  "Shere Khan era el más fuerte de la selva, pero no el más respetado. En vuestro equipo, ¿manda quien tiene más fuerza o quien mejor trata a los demás?",
+  "Mowgli era diferente a todos, pero la manada le aceptó como uno más. ¿Hay sitio para todo el mundo en un equipo de Educación Física, o siempre hay alguien que se queda fuera?",
+  "Raksha defiende a Mowgli aunque todos le dicen que es imposible ganarle a Shere Khan. ¿Cuándo merece la pena ir contra la opinión de la mayoría?",
+  "Baloo dice que la vida tiene que ser fácil y divertida. Bagheera dice que hay que esforzarse y prepararse. ¿Con quién estáis? ¿Pueden tener razón los dos?",
+  "Después de todo lo que hemos debatido: ¿qué cinco leyes pondríais en vuestra clase de Educación Física para que todo fuera justo, respetuoso y divertido para todos?"
+];
+var leyIdx = 0;
+
+function initLey() {
+  leyIdx = 0;
+  var card = document.getElementById('ley-card');
+  var close = document.getElementById('ley-close');
+  if (card) { card.style.display = 'flex'; }
+  if (close) { close.style.display = 'none'; }
+  renderLey();
+}
+
+function renderLey() {
+  document.getElementById('ley-qnum').textContent = 'PREGUNTA ' + (leyIdx+1) + ' DE ' + leyQ.length;
+  document.getElementById('ley-qtext').textContent = leyQ[leyIdx];
+  document.getElementById('ley-lbl').textContent = 'Pregunta ' + (leyIdx+1) + ' de ' + leyQ.length;
+  document.getElementById('ley-prev').style.visibility = leyIdx === 0 ? 'hidden' : 'visible';
+  var nextBtn = document.getElementById('ley-next');
+  nextBtn.textContent = leyIdx === leyQ.length - 1 ? 'Finalizar ✓' : 'Siguiente →';
+  // dots
+  var dotsEl = document.getElementById('ley-dots');
+  dotsEl.innerHTML = '';
+  for (var i = 0; i < leyQ.length; i++) {
+    var d = document.createElement('div');
+    d.className = 'ley-dot' + (i < leyIdx ? ' done' : '') + (i === leyIdx ? ' active' : '');
+    dotsEl.appendChild(d);
+  }
+}
+
+function leyNext() {
+  if (leyIdx < leyQ.length - 1) {
+    leyIdx++;
+    renderLey();
+  } else {
+    document.getElementById('ley-card').style.display = 'none';
+    document.getElementById('ley-close').style.display = 'block';
+  }
+}
+
+function leyPrev() {
+  if (leyIdx > 0) {
+    leyIdx--;
+    renderLey();
+    document.getElementById('ley-close').style.display = 'none';
+    document.getElementById('ley-card').style.display = 'flex';
+  }
+}
+
+// ─── TEST ─────────────────────────────────────────────────────────────────────
+var testQs = [
+  {
+    cat: '🗺️ Trama',
+    q: '¿Cómo se llama la madre loba que adopta a Mowgli y le cría como a uno más de la camada?',
+    opts: ['Kaa','Raksha','Bagheera'],
+    ans: 1,
+    fb: '✅ Correcto. Raksha es la loba que cría a Mowgli con el mismo amor y la misma exigencia que a sus propios cachorros.'
+  },
+  {
+    cat: '🗺️ Trama',
+    q: '¿Cuál es la verdadera razón por la que Shere Khan quiere acabar con Mowgli?',
+    opts: ['Le robó comida de pequeño','Envidia su fuerza','Teme al fuego que llevan los humanos'],
+    ans: 2,
+    fb: '✅ Correcto. Shere Khan fue herido por el fuego humano y tiene un miedo profundo a los humanos. Ese miedo se convierte en odio y en crueldad.'
+  },
+  {
+    cat: '🗺️ Trama',
+    q: '¿Qué es exactamente la "tregua del agua" en la Ley de la Selva?',
+    opts: ['Un juego entre animales junto al río','Una norma que suspende todos los ataques durante la sequía','El nombre del río sagrado de la selva'],
+    ans: 1,
+    fb: '✅ Correcto. Durante la gran sequía, todos los animales beben juntos en paz, sin atacarse, aunque en otro momento sean rivales o depredadores.'
+  },
+  {
+    cat: '🗺️ Trama',
+    q: '¿Cómo consigue Mowgli vencer a Shere Khan al final de la película?',
+    opts: ['Con la ayuda de los elefantes','Con su fuerza física','Con inteligencia: usa el fuego para tender una trampa'],
+    ans: 2,
+    fb: '✅ Correcto. Mowgli no puede vencer al tigre en fuerza, pero lo supera en ingenio. Un ejemplo de que la creatividad puede más que la fuerza bruta.'
+  },
+  {
+    cat: '⚖️ Valores',
+    q: 'La tregua del agua recuerda a un valor muy importante en el deporte. ¿Cuál es?',
+    opts: ['Competir siempre al máximo para ganar','El fair play y el respeto al rival','Obedecer al árbitro aunque se equivoque'],
+    ans: 1,
+    fb: '✅ Correcto. El fair play significa tratar al rival con respeto, igual que en la selva: aunque seáis rivales, hay momentos en que lo humano va por delante del resultado.'
+  },
+  {
+    cat: '⚖️ Valores',
+    q: 'Shere Khan gobierna mediante el miedo. ¿Cómo llamamos a ese tipo de liderazgo?',
+    opts: ['Liderazgo justo','Liderazgo democrático','Liderazgo tóxico'],
+    ans: 2,
+    fb: '✅ Correcto. Un líder que usa el miedo no genera respeto, solo obediencia forzada. Y la obediencia por miedo desaparece en cuanto el miedo desaparece.'
+  },
+  {
+    cat: '⚖️ Valores',
+    q: 'Mowgli vence usando sus "trucos" humanos en lugar de intentar superar al tigre en fuerza. ¿Qué nos enseña eso?',
+    opts: ['Que con trampas se puede ganar','Que la creatividad y la inteligencia pueden superar la fuerza bruta','Que los humanos son superiores a los animales'],
+    ans: 1,
+    fb: '✅ Correcto. En el deporte también ocurre: la táctica, la inteligencia y el trabajo en equipo muchas veces superan al que tiene más músculo.'
+  },
+  {
+    cat: '🐾 Personajes',
+    q: '¿Qué personaje femenino planta cara directamente a Shere Khan para defender a Mowgli?',
+    opts: ['Kaa','Bagheera','Raksha'],
+    ans: 2,
+    fb: '✅ Correcto. Raksha, la madre loba, es uno de los personajes más valientes de la película. Demuestra que la fuerza y el coraje no dependen del sexo.'
+  },
+  {
+    cat: '📖 Kipling',
+    q: '¿En qué país nació Rudyard Kipling, el autor del libro original?',
+    opts: ['India','Inglaterra','Estados Unidos'],
+    ans: 0,
+    fb: '✅ Correcto. Kipling nació en Bombay (India) en 1865, cuando era colonia del Imperio Británico. Vivir entre dos mundos le inspiró para crear la historia de Mowgli.'
+  },
+  {
+    cat: '📖 Kipling',
+    q: '¿Qué gran reconocimiento recibió Rudyard Kipling en 1907?',
+    opts: ['El Premio Pulitzer','El Premio Booker','El Premio Nobel de Literatura'],
+    ans: 2,
+    fb: '✅ Correcto. Kipling fue el primer escritor en lengua inglesa en ganar el Nobel de Literatura. Lo recibió con 41 años.'
+  }
+];
+
+var tIdx = 0, tScore = 0, tAnswered = false;
+
+function initTest() {
+  tIdx = 0; tScore = 0; tAnswered = false;
+  document.getElementById('t-result').style.display = 'none';
+  document.getElementById('t-card').style.display = 'block';
+  renderTest();
+}
+
+function renderTest() {
+  var q = testQs[tIdx];
+  document.getElementById('t-cat').textContent = q.cat;
+  document.getElementById('t-q').textContent = q.q;
+  document.getElementById('t-score').textContent = 'Puntos: ' + tScore + ' / ' + testQs.length;
+  document.getElementById('t-bar').style.width = (tIdx / testQs.length * 100) + '%';
+  var fb = document.getElementById('t-fb');
+  fb.style.display = 'none';
+  fb.textContent = '';
+  fb.className = 't-fb';
+  document.getElementById('t-next').style.display = 'none';
+  tAnswered = false;
+  var optsEl = document.getElementById('t-opts');
+  optsEl.innerHTML = '';
+  var letters = ['A','B','C'];
+  q.opts.forEach(function(opt, i) {
+    var btn = document.createElement('button');
+    btn.className = 't-opt';
+    btn.innerHTML = '<span class="ol">' + letters[i] + '</span>' + opt;
+    btn.onclick = function() { selectAnswer(i); };
+    optsEl.appendChild(btn);
+  });
+}
+
+function selectAnswer(chosen) {
+  if (tAnswered) return;
+  tAnswered = true;
+  var q = testQs[tIdx];
+  var opts = document.querySelectorAll('.t-opt');
+  opts.forEach(function(o) { o.disabled = true; });
+  var fb = document.getElementById('t-fb');
+  if (chosen === q.ans) {
+    opts[chosen].classList.add('ok');
+    tScore++;
+    fb.className = 't-fb ok-fb';
+    fb.innerHTML = q.fb;
+  } else {
+    opts[chosen].classList.add('ko');
+    opts[q.ans].classList.add('ok');
+    fb.className = 't-fb ko-fb';
+    fb.innerHTML = '❌ No exactamente. ' + q.fb.replace('✅ Correcto. ','');
+  }
+  fb.style.display = 'block';
+  document.getElementById('t-score').textContent = 'Puntos: ' + tScore + ' / ' + testQs.length;
+  document.getElementById('t-next').style.display = 'block';
+  if (tIdx === testQs.length - 1) {
+    document.getElementById('t-next').querySelector('button').textContent = 'Ver resultado final →';
+  }
+}
+
+function testNext() {
+  tIdx++;
+  if (tIdx >= testQs.length) {
+    showResult();
+  } else {
+    renderTest();
+  }
+}
+
+function showResult() {
+  document.getElementById('t-card').style.display = 'none';
+  document.getElementById('t-bar').style.width = '100%';
+  var res = document.getElementById('t-result');
+  res.style.display = 'block';
+  var emojis, msg, detail;
+  if (tScore >= 9) {
+    emojis = '🏆🌿'; msg = '¡Maestro de la Selva!'; detail = 'Domináis la historia, los personajes, los valores y a Kipling. La selva os espera.';
+  } else if (tScore >= 7) {
+    emojis = '🐆✨'; msg = '¡Gran explorador!'; detail = 'Muy buen resultado. Habéis captado lo más importante de la película.';
+  } else if (tScore >= 5) {
+    emojis = '🐻👍'; msg = '¡Buen trabajo!'; detail = 'Habéis aprendido bastante. Unas cuantas preguntas más y llegaréis al nivel de Bagheera.';
+  } else {
+    emojis = '🌱🔎'; msg = 'Seguimos explorando'; detail = 'La selva guarda muchos secretos todavía. Repasad las secciones y repetid el test.';
+  }
+  document.getElementById('res-emo').textContent = emojis;
+  document.getElementById('res-score').textContent = tScore + ' / ' + testQs.length;
+  document.getElementById('res-msg').textContent = msg;
+  document.getElementById('res-detail').textContent = detail;
+}
+
+function resetTest() {
+  initTest();
+}
+
+// Init Ley on first load just in case
+document.addEventListener('DOMContentLoaded', function() {
+  initLey();
+});
+</script>
+</body>
+</html>
